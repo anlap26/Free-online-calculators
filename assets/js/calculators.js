@@ -1227,6 +1227,9 @@
     e.preventDefault();
     var action = e.submitter && e.submitter.getAttribute("data-action");
     run(action);
+    if (typeof gtag === "function") {
+      gtag("event", "calculator_use", { calculator_name: kind || "unknown", calculator_action: action || "submit" });
+    }
   });
 
   if (kind === "pomodoro") setupPomodoro(form, out);

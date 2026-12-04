@@ -1,6 +1,19 @@
 export const ORIGIN = "https://anlap26.github.io";
 export const BASE = "/Free-online-calculators";
 export const SITE = ORIGIN + BASE;
+export const GA4_ID = "G-NSV5B3EWSS";
+
+function ga4Snippet() {
+  const id = GA4_ID;
+  return `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "${id}");
+</script>`;
+}
+
 
 export const clusters = {
   finance: {
@@ -218,6 +231,7 @@ ${extraHead || ""}
 <link rel="manifest" href="${asset("/site.webmanifest")}">
 <link rel="stylesheet" href="${asset("/assets/css/site.css")}">
 ${jsonld ? `<script type="application/ld+json">${jsonld.replace(/</g, "\\u003c")}</script>` : ""}
+${ga4Snippet()}
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
       var script = document.createElement("script");
