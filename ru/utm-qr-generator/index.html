@@ -43,13 +43,30 @@
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="stylesheet" href="../../assets/css/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Генератор UTM и QR-кода","description":"Соберите адрес с полями utm, которые браузер кодирует, и QR с уровнем коррекции H. Пустые поля не попадают в ссылку. Код не создаёт кампанию, он только метит клик.","url":"https://anlap26.github.io/Free-online-calculators/ru/utm-qr-generator/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"ru","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Значения utm кодируются?","acceptedAnswer":{"@type":"Answer","text":"Да. Они ставятся через URLSearchParams, поэтому пробелы и служебные знаки кодируются. Пустые поля опускаются."}},{"@type":"Question","name":"Почему у QR коррекция H?","acceptedAnswer":{"@type":"Answer","text":"У H самый большой запас из обычных уровней, поэтому небольшой логотип может сесть на белую подложку в центре."}},{"@type":"Question","name":"Логотип может сломать код?","acceptedAnswer":{"@type":"Answer","text":"Да. Слишком крупный логотип сделает код нечитаемым. Коррекция не восстановит код, который потерял слишком большую часть себя."}},{"@type":"Question","name":"UTM создаёт кампанию?","acceptedAnswer":{"@type":"Answer","text":"Нет. Он только метит клик. Кампания, бюджет и отчёт должны уже где-то существовать."}},{"@type":"Question","name":"Страница хранит ссылки?","acceptedAnswer":{"@type":"Answer","text":"Нет. Адрес и QR собираются в браузере. Ничего не загружается."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://anlap26.github.io/Free-online-calculators/ru/"},{"@type":"ListItem","position":2,"name":"Веб","item":"https://anlap26.github.io/Free-online-calculators/ru/webmaster/"},{"@type":"ListItem","position":3,"name":"Генератор UTM и QR-кода","item":"https://anlap26.github.io/Free-online-calculators/ru/utm-qr-generator/"}]},{"@type":"HowTo","name":"Генератор UTM и QR-кода","description":"Соберите адрес с полями utm, которые браузер кодирует, и QR с уровнем коррекции H. Пустые поля не попадают в ссылку. Код не создаёт кампанию, он только метит клик.","url":"https://anlap26.github.io/Free-online-calculators/ru/utm-qr-generator/","step":[{"@type":"HowToStep","position":1,"name":"QR рисуется в браузере","text":"Та же ссылка рисуется QR-кодом на canvas, на вашем устройстве. Уровень коррекции ошибок — H, самый высокий из четырёх обычных. Запас как раз для того, чтобы небольшой логотип мог сесть в центр. Если логотип добавлен, он ложится на белую подложку, чтобы узор вокруг оставался чистой зоной, а не пёстрым фото. Рисунок держит логотип в скромной доле кода. Одинаковые подписи source, medium и campaign важнее красивого рисунка. Если на одной неделе рассылка названа email, а на другой Email, отчёт разрежет одну кампанию надвое. Форма регистр не выравнивает и опечатку не исправляет. QR и адрес собираютс"},{"@type":"HowToStep","position":2,"name":"UTM метит клик. Кампанию он не создаёт","text":"Параметры не запускают объявление, не резервируют бюджет и не сообщают магазину, чего клик стоит. Они только метят клик, чтобы аналитика, которая у вас уже есть, могла позже его сгруппировать. Если посадочная страница игнорирует строку запроса, метка на запросе всё равно есть, но отчёт сам кампанию не вырастит. Одинаковые source, medium и campaign важнее, чем новое написание каждую неделю. Сверять написание форма не станет. Что делать с цифрами потом — калькулятор ROAS . Этот QR он не читает. Откройте Semrush, чтобы увидеть, рядом с какими запросами и объявлениями сидела кампания. Заметки рядо"}]}]}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NSV5B3EWSS"></script>
 <script>
-window.dataLayer = window.dataLayer || [];
+window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
-gtag("js", new Date());
-gtag("config", "G-NSV5B3EWSS");
-</script>
+gtag('consent','default',{
+  'ad_storage':'denied',
+  'ad_user_data':'denied',
+  'ad_personalization':'denied',
+  'analytics_storage':'denied',
+  'wait_for_update':500
+});
+gtag('set','ads_data_redaction',true);
+gtag('set','url_passthrough',true);
+try{
+  if(localStorage.getItem('foc-consent')==='accepted'){
+    gtag('consent','update',{
+      'ad_storage':'granted',
+      'ad_user_data':'granted',
+      'ad_personalization':'granted',
+      'analytics_storage':'granted'
+    });
+  }
+}catch(err){}
+</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-NSV5B3EWSS"></script>
+<script>gtag("js",new Date());gtag("config","G-NSV5B3EWSS");</script>
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
       var script = document.createElement("script");
@@ -110,6 +127,7 @@ gtag("config", "G-NSV5B3EWSS");
 <nav class="cols">
 <a href="../about/">О сайте</a>
 <a href="../privacy-policy/">Политика конфиденциальности</a>
+<a href="../privacy-policy/#cookies" data-cookie-settings>Настройки cookie</a>
 <a href="../affiliate-disclosure/">Партнёрские ссылки</a>
 <a href="../blog/">Статьи</a>
 </nav>
@@ -126,5 +144,46 @@ gtag("config", "G-NSV5B3EWSS");
 <script defer src="../../assets/js/ui-ru.js"></script>
 <script defer src="../../assets/js/qrcode.js"></script>
 <script defer src="../../assets/js/calculators.js"></script>
+<div id="cookie-banner" class="cookiebanner" hidden role="dialog" aria-labelledby="cookie-title">
+<div class="wrap"><p id="cookie-title"><strong>Файлы cookie</strong></p>
+<p>Мы используем cookie, чтобы Google Analytics мог считать визиты. Пока вы не примите их, такие cookie выключены. <a href="../privacy-policy/#cookies">Политика cookie</a></p>
+<div class="cookie-actions"><button type="button" data-consent="rejected">Отклонить</button>
+<button type="button" data-consent="accepted">Принять</button></div></div></div>
+<script>
+(function(){
+  var KEY="foc-consent";
+  var banner=document.getElementById("cookie-banner");
+  if(!banner||typeof gtag!=="function") return;
+  function show(){banner.hidden=false}
+  function hide(){banner.hidden=true}
+  function apply(value){
+    var state=value==="accepted"?"granted":"denied";
+    gtag("consent","update",{
+      ad_storage:state,
+      ad_user_data:state,
+      ad_personalization:state,
+      analytics_storage:state
+    });
+    try{localStorage.setItem(KEY,value)}catch(err){}
+    hide();
+  }
+  var saved="";
+  try{saved=localStorage.getItem(KEY)||""}catch(err){}
+  if(saved!=="accepted"&&saved!=="rejected") show();
+  banner.addEventListener("click",function(ev){
+    var btn=ev.target.closest("[data-consent]");
+    if(!btn) return;
+    apply(btn.getAttribute("data-consent"));
+  });
+  document.querySelectorAll("[data-cookie-settings]").forEach(function(a){
+    a.addEventListener("click",function(ev){
+      ev.preventDefault();
+      show();
+      var first=banner.querySelector("[data-consent]");
+      if(first) first.focus();
+    });
+  });
+})();
+</script>
 </body>
 </html>

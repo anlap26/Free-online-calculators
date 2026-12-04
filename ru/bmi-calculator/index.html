@@ -43,13 +43,30 @@
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="stylesheet" href="../../assets/css/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Калькулятор ИМТ","description":"Индекс массы тела из килограммов и сантиметров или из фунтов и дюймов. Обе системы идут через точный перевод, поэтому одно тело даёт один ИМТ.","url":"https://anlap26.github.io/Free-online-calculators/ru/bmi-calculator/","applicationCategory":"HealthApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"ru","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Как считается ИМТ?","acceptedAnswer":{"@type":"Answer","text":"Вес в килограммах делят на квадрат роста в метрах. 70 килограммов при 1,75 метра — это 70 / 3,0625, около 22,9."}},{"@type":"Question","name":"Фунты и килограммы дают один ИМТ?","acceptedAnswer":{"@type":"Answer","text":"Да. Фунты умножаются на 0,45359237, дюймы на 0,0254, и только потом идёт деление. Одно тело в двух системах совпадает."}},{"@type":"Question","name":"Что значат категории?","acceptedAnswer":{"@type":"Answer","text":"Это взрослые полосы ВОЗ: ниже 18,5, от 18,5 до 24,9, от 25 до 29,9 и 30 и выше. Это не диагноз и не пороги для детей."}},{"@type":"Question","name":"Почему верх здорового диапазона 24,9, а не 25?","acceptedAnswer":{"@type":"Answer","text":"Полоса избыточного веса начинается с 25. Верх здоровой полосы на этой странице — 24,9, последнее опубликованное значение до этого порога."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://anlap26.github.io/Free-online-calculators/ru/"},{"@type":"ListItem","position":2,"name":"Здоровье","item":"https://anlap26.github.io/Free-online-calculators/ru/fitness/"},{"@type":"ListItem","position":3,"name":"Калькулятор ИМТ","item":"https://anlap26.github.io/Free-online-calculators/ru/bmi-calculator/"}]},{"@type":"HowTo","name":"Калькулятор ИМТ","description":"Индекс массы тела из килограммов и сантиметров или из фунтов и дюймов. Обе системы идут через точный перевод, поэтому одно тело даёт один ИМТ.","url":"https://anlap26.github.io/Free-online-calculators/ru/bmi-calculator/","step":[{"@type":"HowToStep","position":1,"name":"Как читать диапазон","text":"Строка диапазона — это вес в выбранных единицах, который дал бы ИМТ 18,5 и ИМТ 24,9 при введённом росте. Она двигается только вместе с ростом. Это не цель, которую поставил врач, и она не поправлена на возраст или телосложение. Измените рост — оба края диапазона изменятся вместе с квадратом роста. Измените только вес — изменится ИМТ, а диапазон останется. Нулевой рост или нулевой вес отвергаются: отношение было бы не определено или равно нулю по причине, которая не про тело. Детей и подростков сравнивают с таблицами по возрасту, которых на этой странице нет. Спортсмен с большей мышечной массой"},{"@type":"HowToStep","position":2,"name":"Чего в индексе нет","text":"Возраст, пол, талия и процент жира в отношение не входят. Категории — взрослые пороги ВОЗ, не детские перцентили. Высокий ИМТ сам по себе не говорит, почему вес высокий. Смена единиц не меняет математику, только подписи полей. Калории в день по уравнению Миффлина — Сан Жеора — на калькуляторе калорий . Оценка по окружностям — на калькуляторе процента жира . Темп по дистанции и времени — на калькуляторе темпа . Ни один из трёх не читает весы или сантиметр. Измерения вводите вы."}]}]}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NSV5B3EWSS"></script>
 <script>
-window.dataLayer = window.dataLayer || [];
+window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
-gtag("js", new Date());
-gtag("config", "G-NSV5B3EWSS");
-</script>
+gtag('consent','default',{
+  'ad_storage':'denied',
+  'ad_user_data':'denied',
+  'ad_personalization':'denied',
+  'analytics_storage':'denied',
+  'wait_for_update':500
+});
+gtag('set','ads_data_redaction',true);
+gtag('set','url_passthrough',true);
+try{
+  if(localStorage.getItem('foc-consent')==='accepted'){
+    gtag('consent','update',{
+      'ad_storage':'granted',
+      'ad_user_data':'granted',
+      'ad_personalization':'granted',
+      'analytics_storage':'granted'
+    });
+  }
+}catch(err){}
+</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-NSV5B3EWSS"></script>
+<script>gtag("js",new Date());gtag("config","G-NSV5B3EWSS");</script>
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
       var script = document.createElement("script");
@@ -106,6 +123,7 @@ gtag("config", "G-NSV5B3EWSS");
 <nav class="cols">
 <a href="../about/">О сайте</a>
 <a href="../privacy-policy/">Политика конфиденциальности</a>
+<a href="../privacy-policy/#cookies" data-cookie-settings>Настройки cookie</a>
 <a href="../affiliate-disclosure/">Партнёрские ссылки</a>
 <a href="../blog/">Статьи</a>
 </nav>
@@ -121,5 +139,46 @@ gtag("config", "G-NSV5B3EWSS");
 <script defer src="../../assets/js/llm-prices.js"></script>
 <script defer src="../../assets/js/ui-ru.js"></script>
 <script defer src="../../assets/js/calculators.js"></script>
+<div id="cookie-banner" class="cookiebanner" hidden role="dialog" aria-labelledby="cookie-title">
+<div class="wrap"><p id="cookie-title"><strong>Файлы cookie</strong></p>
+<p>Мы используем cookie, чтобы Google Analytics мог считать визиты. Пока вы не примите их, такие cookie выключены. <a href="../privacy-policy/#cookies">Политика cookie</a></p>
+<div class="cookie-actions"><button type="button" data-consent="rejected">Отклонить</button>
+<button type="button" data-consent="accepted">Принять</button></div></div></div>
+<script>
+(function(){
+  var KEY="foc-consent";
+  var banner=document.getElementById("cookie-banner");
+  if(!banner||typeof gtag!=="function") return;
+  function show(){banner.hidden=false}
+  function hide(){banner.hidden=true}
+  function apply(value){
+    var state=value==="accepted"?"granted":"denied";
+    gtag("consent","update",{
+      ad_storage:state,
+      ad_user_data:state,
+      ad_personalization:state,
+      analytics_storage:state
+    });
+    try{localStorage.setItem(KEY,value)}catch(err){}
+    hide();
+  }
+  var saved="";
+  try{saved=localStorage.getItem(KEY)||""}catch(err){}
+  if(saved!=="accepted"&&saved!=="rejected") show();
+  banner.addEventListener("click",function(ev){
+    var btn=ev.target.closest("[data-consent]");
+    if(!btn) return;
+    apply(btn.getAttribute("data-consent"));
+  });
+  document.querySelectorAll("[data-cookie-settings]").forEach(function(a){
+    a.addEventListener("click",function(ev){
+      ev.preventDefault();
+      show();
+      var first=banner.querySelector("[data-consent]");
+      if(first) first.focus();
+    });
+  });
+})();
+</script>
 </body>
 </html>

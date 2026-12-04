@@ -43,13 +43,30 @@
 <link rel="manifest" href="../site.webmanifest">
 <link rel="stylesheet" href="../assets/css/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does age count the birthday as already reached?","acceptedAnswer":{"@type":"Answer","text":"On the anniversary the year count increases and the months and days are zero. For a 29 February birthday in a non-leap year, that anniversary is 1 March."}},{"@type":"Question","name":"Why does 31 January plus one month become the end of February?","acceptedAnswer":{"@type":"Answer","text":"February does not have a 31st. The page keeps the day inside the destination month instead of rolling into March."}},{"@type":"Question","name":"Whose GPA scale is this?","acceptedAnswer":{"@type":"Answer","text":"A common US 4.0 scale where A+ does not go above 4.0 and A− is 3.7. Schools that use 4.3 for A+, or a different step, will not match. The page states the map it uses."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://anlap26.github.io/Free-online-calculators/"},{"@type":"ListItem","position":2,"name":"Other calculators","item":"https://anlap26.github.io/Free-online-calculators/other/"}]}]}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NSV5B3EWSS"></script>
 <script>
-window.dataLayer = window.dataLayer || [];
+window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
-gtag("js", new Date());
-gtag("config", "G-NSV5B3EWSS");
-</script>
+gtag('consent','default',{
+  'ad_storage':'denied',
+  'ad_user_data':'denied',
+  'ad_personalization':'denied',
+  'analytics_storage':'denied',
+  'wait_for_update':500
+});
+gtag('set','ads_data_redaction',true);
+gtag('set','url_passthrough',true);
+try{
+  if(localStorage.getItem('foc-consent')==='accepted'){
+    gtag('consent','update',{
+      'ad_storage':'granted',
+      'ad_user_data':'granted',
+      'ad_personalization':'granted',
+      'analytics_storage':'granted'
+    });
+  }
+}catch(err){}
+</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-NSV5B3EWSS"></script>
+<script>gtag("js",new Date());gtag("config","G-NSV5B3EWSS");</script>
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
       var script = document.createElement("script");
@@ -82,6 +99,7 @@ gtag("config", "G-NSV5B3EWSS");
 <nav class="cols">
 <a href="../about/">About</a>
 <a href="../privacy-policy/">Privacy policy</a>
+<a href="../privacy-policy/#cookies" data-cookie-settings>Cookie settings</a>
 <a href="../affiliate-disclosure/">Affiliate disclosure</a>
 <a href="../blog/">Guides</a>
 </nav>
@@ -91,5 +109,46 @@ gtag("config", "G-NSV5B3EWSS");
 </div></footer>
 <script defer src="../assets/js/affiliates.js"></script>
 <script defer src="../assets/js/site.js"></script>
+<div id="cookie-banner" class="cookiebanner" hidden role="dialog" aria-labelledby="cookie-title">
+<div class="wrap"><p id="cookie-title"><strong>Cookies</strong></p>
+<p>We use cookies so Google Analytics can count visits. Until you accept, those cookies stay off. <a href="../privacy-policy/#cookies">Cookie policy</a></p>
+<div class="cookie-actions"><button type="button" data-consent="rejected">Reject</button>
+<button type="button" data-consent="accepted">Accept</button></div></div></div>
+<script>
+(function(){
+  var KEY="foc-consent";
+  var banner=document.getElementById("cookie-banner");
+  if(!banner||typeof gtag!=="function") return;
+  function show(){banner.hidden=false}
+  function hide(){banner.hidden=true}
+  function apply(value){
+    var state=value==="accepted"?"granted":"denied";
+    gtag("consent","update",{
+      ad_storage:state,
+      ad_user_data:state,
+      ad_personalization:state,
+      analytics_storage:state
+    });
+    try{localStorage.setItem(KEY,value)}catch(err){}
+    hide();
+  }
+  var saved="";
+  try{saved=localStorage.getItem(KEY)||""}catch(err){}
+  if(saved!=="accepted"&&saved!=="rejected") show();
+  banner.addEventListener("click",function(ev){
+    var btn=ev.target.closest("[data-consent]");
+    if(!btn) return;
+    apply(btn.getAttribute("data-consent"));
+  });
+  document.querySelectorAll("[data-cookie-settings]").forEach(function(a){
+    a.addEventListener("click",function(ev){
+      ev.preventDefault();
+      show();
+      var first=banner.querySelector("[data-consent]");
+      if(first) first.focus();
+    });
+  });
+})();
+</script>
 </body>
 </html>

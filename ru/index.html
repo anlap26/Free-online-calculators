@@ -43,13 +43,30 @@
 <link rel="manifest" href="../site.webmanifest">
 <link rel="stylesheet" href="../assets/css/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Бесплатные онлайн-калькуляторы","url":"https://anlap26.github.io/Free-online-calculators/ru/","inLanguage":"ru","description":"Бесплатные калькуляторы ипотеки, кредита, ИМТ, калорий, процентов, возраста, паролей, шенгенских дней и токенов. Считают в браузере, на английском и русском.","publisher":{"@type":"Organization","name":"Бесплатные онлайн-калькуляторы","url":"https://anlap26.github.io/Free-online-calculators/ru/"}},{"@type":"Organization","name":"Бесплатные онлайн-калькуляторы","url":"https://anlap26.github.io/Free-online-calculators/ru/","logo":"https://anlap26.github.io/Free-online-calculators/icon-512.png","description":"Бесплатные калькуляторы ипотеки, кредита, ИМТ, калорий, процентов, возраста, паролей, шенгенских дней и токенов. Считают в браузере, на английском и русском."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Калькуляторы правда бесплатные?","acceptedAnswer":{"@type":"Answer","text":"Да. Аккаунта и оплаты нет. Если сайт что-то получает, то с помеченных партнёрских ссылок."}},{"@type":"Question","name":"Вы сохраняете то, что я ввожу?","acceptedAnswer":{"@type":"Answer","text":"Нет. Расчёт идёт на вашем устройстве. Проверка IP обращается к публичным службам, и они видят адрес, о котором их спросили. Этот сайт тот запрос не получает."}},{"@type":"Question","name":"Это финансовый или юридический совет?","acceptedAnswer":{"@type":"Answer","text":"Нет. Это арифметика по введённым числам. Налоги, визы, страховка и инвестиции зависят от фактов, которых в форме нет."}},{"@type":"Question","name":"Есть русские страницы?","acceptedAnswer":{"@type":"Answer","text":"Да. Каждый калькулятор и каждая статья есть по-русски в каталоге /ru/, со своими заголовками и переключателем языка."}}]}]}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NSV5B3EWSS"></script>
 <script>
-window.dataLayer = window.dataLayer || [];
+window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
-gtag("js", new Date());
-gtag("config", "G-NSV5B3EWSS");
-</script>
+gtag('consent','default',{
+  'ad_storage':'denied',
+  'ad_user_data':'denied',
+  'ad_personalization':'denied',
+  'analytics_storage':'denied',
+  'wait_for_update':500
+});
+gtag('set','ads_data_redaction',true);
+gtag('set','url_passthrough',true);
+try{
+  if(localStorage.getItem('foc-consent')==='accepted'){
+    gtag('consent','update',{
+      'ad_storage':'granted',
+      'ad_user_data':'granted',
+      'ad_personalization':'granted',
+      'analytics_storage':'granted'
+    });
+  }
+}catch(err){}
+</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-NSV5B3EWSS"></script>
+<script>gtag("js",new Date());gtag("config","G-NSV5B3EWSS");</script>
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
       var script = document.createElement("script");
@@ -83,6 +100,7 @@ gtag("config", "G-NSV5B3EWSS");
 <nav class="cols">
 <a href="about/">О сайте</a>
 <a href="privacy-policy/">Политика конфиденциальности</a>
+<a href="privacy-policy/#cookies" data-cookie-settings>Настройки cookie</a>
 <a href="affiliate-disclosure/">Партнёрские ссылки</a>
 <a href="blog/">Статьи</a>
 </nav>
@@ -92,5 +110,46 @@ gtag("config", "G-NSV5B3EWSS");
 </div></footer>
 <script defer src="../assets/js/affiliates.js"></script>
 <script defer src="../assets/js/site.js"></script>
+<div id="cookie-banner" class="cookiebanner" hidden role="dialog" aria-labelledby="cookie-title">
+<div class="wrap"><p id="cookie-title"><strong>Файлы cookie</strong></p>
+<p>Мы используем cookie, чтобы Google Analytics мог считать визиты. Пока вы не примите их, такие cookie выключены. <a href="privacy-policy/#cookies">Политика cookie</a></p>
+<div class="cookie-actions"><button type="button" data-consent="rejected">Отклонить</button>
+<button type="button" data-consent="accepted">Принять</button></div></div></div>
+<script>
+(function(){
+  var KEY="foc-consent";
+  var banner=document.getElementById("cookie-banner");
+  if(!banner||typeof gtag!=="function") return;
+  function show(){banner.hidden=false}
+  function hide(){banner.hidden=true}
+  function apply(value){
+    var state=value==="accepted"?"granted":"denied";
+    gtag("consent","update",{
+      ad_storage:state,
+      ad_user_data:state,
+      ad_personalization:state,
+      analytics_storage:state
+    });
+    try{localStorage.setItem(KEY,value)}catch(err){}
+    hide();
+  }
+  var saved="";
+  try{saved=localStorage.getItem(KEY)||""}catch(err){}
+  if(saved!=="accepted"&&saved!=="rejected") show();
+  banner.addEventListener("click",function(ev){
+    var btn=ev.target.closest("[data-consent]");
+    if(!btn) return;
+    apply(btn.getAttribute("data-consent"));
+  });
+  document.querySelectorAll("[data-cookie-settings]").forEach(function(a){
+    a.addEventListener("click",function(ev){
+      ev.preventDefault();
+      show();
+      var first=banner.querySelector("[data-consent]");
+      if(first) first.focus();
+    });
+  });
+})();
+</script>
 </body>
 </html>

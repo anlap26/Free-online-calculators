@@ -46,13 +46,30 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Free Online Calculators","url":"https://anlap26.github.io/Free-online-calculators/","inLanguage":"en","description":"Free calculators for mortgages, loans, BMI, calories, percentages, age, passwords, Schengen days, and LLM tokens. They run in your browser, in English and Russian.","publisher":{"@type":"Organization","name":"Free Online Calculators","url":"https://anlap26.github.io/Free-online-calculators/"}},{"@type":"Organization","name":"Free Online Calculators","url":"https://anlap26.github.io/Free-online-calculators/","logo":"https://anlap26.github.io/Free-online-calculators/icon-512.png","description":"Free calculators for mortgages, loans, BMI, calories, percentages, age, passwords, Schengen days, and LLM tokens. They run in your browser, in English and Russian."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are these calculators free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no account and no payment. The site is funded, if a partner pays, by labelled affiliate links."}},{"@type":"Question","name":"Do you store what I type?","acceptedAnswer":{"@type":"Answer","text":"No. Calculations run on your device. The IP test calls public lookup services, which see the address they are asked about. This site does not receive that request."}},{"@type":"Question","name":"Is the result financial or legal advice?","acceptedAnswer":{"@type":"Answer","text":"No. It is arithmetic from the numbers you entered. Tax, visas, insurance, and investing depend on facts this form does not have."}},{"@type":"Question","name":"Can I use the Russian pages?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every calculator and every guide exists in Russian under /ru/, with matching titles and a language switch."}}]}]}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NSV5B3EWSS"></script>
 <script>
-window.dataLayer = window.dataLayer || [];
+window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
-gtag("js", new Date());
-gtag("config", "G-NSV5B3EWSS");
-</script>
+gtag('consent','default',{
+  'ad_storage':'denied',
+  'ad_user_data':'denied',
+  'ad_personalization':'denied',
+  'analytics_storage':'denied',
+  'wait_for_update':500
+});
+gtag('set','ads_data_redaction',true);
+gtag('set','url_passthrough',true);
+try{
+  if(localStorage.getItem('foc-consent')==='accepted'){
+    gtag('consent','update',{
+      'ad_storage':'granted',
+      'ad_user_data':'granted',
+      'ad_personalization':'granted',
+      'analytics_storage':'granted'
+    });
+  }
+}catch(err){}
+</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-NSV5B3EWSS"></script>
+<script>gtag("js",new Date());gtag("config","G-NSV5B3EWSS");</script>
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
       var script = document.createElement("script");
@@ -86,6 +103,7 @@ gtag("config", "G-NSV5B3EWSS");
 <nav class="cols">
 <a href="about/">About</a>
 <a href="privacy-policy/">Privacy policy</a>
+<a href="privacy-policy/#cookies" data-cookie-settings>Cookie settings</a>
 <a href="affiliate-disclosure/">Affiliate disclosure</a>
 <a href="blog/">Guides</a>
 </nav>
@@ -95,5 +113,46 @@ gtag("config", "G-NSV5B3EWSS");
 </div></footer>
 <script defer src="assets/js/affiliates.js"></script>
 <script defer src="assets/js/site.js"></script>
+<div id="cookie-banner" class="cookiebanner" hidden role="dialog" aria-labelledby="cookie-title">
+<div class="wrap"><p id="cookie-title"><strong>Cookies</strong></p>
+<p>We use cookies so Google Analytics can count visits. Until you accept, those cookies stay off. <a href="privacy-policy/#cookies">Cookie policy</a></p>
+<div class="cookie-actions"><button type="button" data-consent="rejected">Reject</button>
+<button type="button" data-consent="accepted">Accept</button></div></div></div>
+<script>
+(function(){
+  var KEY="foc-consent";
+  var banner=document.getElementById("cookie-banner");
+  if(!banner||typeof gtag!=="function") return;
+  function show(){banner.hidden=false}
+  function hide(){banner.hidden=true}
+  function apply(value){
+    var state=value==="accepted"?"granted":"denied";
+    gtag("consent","update",{
+      ad_storage:state,
+      ad_user_data:state,
+      ad_personalization:state,
+      analytics_storage:state
+    });
+    try{localStorage.setItem(KEY,value)}catch(err){}
+    hide();
+  }
+  var saved="";
+  try{saved=localStorage.getItem(KEY)||""}catch(err){}
+  if(saved!=="accepted"&&saved!=="rejected") show();
+  banner.addEventListener("click",function(ev){
+    var btn=ev.target.closest("[data-consent]");
+    if(!btn) return;
+    apply(btn.getAttribute("data-consent"));
+  });
+  document.querySelectorAll("[data-cookie-settings]").forEach(function(a){
+    a.addEventListener("click",function(ev){
+      ev.preventDefault();
+      show();
+      var first=banner.querySelector("[data-consent]");
+      if(first) first.focus();
+    });
+  });
+})();
+</script>
 </body>
 </html>

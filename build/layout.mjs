@@ -3,14 +3,81 @@ export const BASE = "/Free-online-calculators";
 export const SITE = ORIGIN + BASE;
 export const GA4_ID = "G-NSV5B3EWSS";
 
+function consentBootstrap() {
+  return `<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{
+  'ad_storage':'denied',
+  'ad_user_data':'denied',
+  'ad_personalization':'denied',
+  'analytics_storage':'denied',
+  'wait_for_update':500
+});
+gtag('set','ads_data_redaction',true);
+gtag('set','url_passthrough',true);
+try{
+  if(localStorage.getItem('foc-consent')==='accepted'){
+    gtag('consent','update',{
+      'ad_storage':'granted',
+      'ad_user_data':'granted',
+      'ad_personalization':'granted',
+      'analytics_storage':'granted'
+    });
+  }
+}catch(err){}
+</script>`;
+}
+
 function ga4Snippet() {
   const id = GA4_ID;
-  return `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>
+  return `${consentBootstrap()}<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>
+<script>gtag("js",new Date());gtag("config","${id}");</script>`;
+}
+
+function cookieBanner(lang) {
+  const u = ui[lang];
+  const policy = pathFor(lang, "/privacy-policy/") + "#cookies";
+  return `<div id="cookie-banner" class="cookiebanner" hidden role="dialog" aria-labelledby="cookie-title">
+<div class="wrap"><p id="cookie-title"><strong>${esc(u.cookieTitle)}</strong></p>
+<p>${esc(u.cookieText)} <a href="${policy}">${esc(u.cookies)}</a></p>
+<div class="cookie-actions"><button type="button" data-consent="rejected">${esc(u.cookieReject)}</button>
+<button type="button" data-consent="accepted">${esc(u.cookieAccept)}</button></div></div></div>
 <script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag("js", new Date());
-gtag("config", "${id}");
+(function(){
+  var KEY="foc-consent";
+  var banner=document.getElementById("cookie-banner");
+  if(!banner||typeof gtag!=="function") return;
+  function show(){banner.hidden=false}
+  function hide(){banner.hidden=true}
+  function apply(value){
+    var state=value==="accepted"?"granted":"denied";
+    gtag("consent","update",{
+      ad_storage:state,
+      ad_user_data:state,
+      ad_personalization:state,
+      analytics_storage:state
+    });
+    try{localStorage.setItem(KEY,value)}catch(err){}
+    hide();
+  }
+  var saved="";
+  try{saved=localStorage.getItem(KEY)||""}catch(err){}
+  if(saved!=="accepted"&&saved!=="rejected") show();
+  banner.addEventListener("click",function(ev){
+    var btn=ev.target.closest("[data-consent]");
+    if(!btn) return;
+    apply(btn.getAttribute("data-consent"));
+  });
+  document.querySelectorAll("[data-cookie-settings]").forEach(function(a){
+    a.addEventListener("click",function(ev){
+      ev.preventDefault();
+      show();
+      var first=banner.querySelector("[data-consent]");
+      if(first) first.focus();
+    });
+  });
+})();
 </script>`;
 }
 
@@ -77,7 +144,13 @@ const ui = {
     sister: "Another project by the same publisher:",
     read: "Open",
     all: "All tools",
-    updated: "Updated 19 November 2026"
+    updated: "Updated 19 November 2026",
+    cookies: "Cookie policy",
+    cookieSettings: "Cookie settings",
+    cookieTitle: "Cookies",
+    cookieAccept: "Accept",
+    cookieReject: "Reject",
+    cookieText: "We use cookies so Google Analytics can count visits. Until you accept, those cookies stay off."
   },
   ru: {
     name: "Бесплатные онлайн-калькуляторы",
@@ -102,7 +175,13 @@ const ui = {
     sister: "Другой проект того же издателя:",
     read: "Открыть",
     all: "Все инструменты",
-    updated: "Обновлено 19 ноября 2026"
+    updated: "Обновлено 19 ноября 2026",
+    cookies: "Политика cookie",
+    cookieSettings: "Настройки cookie",
+    cookieTitle: "Файлы cookie",
+    cookieAccept: "Принять",
+    cookieReject: "Отклонить",
+    cookieText: "Мы используем cookie, чтобы Google Analytics мог считать визиты. Пока вы не примите их, такие cookie выключены."
   }
 };
 
@@ -262,6 +341,7 @@ ${main}</main>
 <nav class="cols">
 <a href="${pathFor(lang, "/about/")}">${esc(copy.about)}</a>
 <a href="${pathFor(lang, "/privacy-policy/")}">${esc(copy.privacy)}</a>
+<a href="${pathFor(lang, "/privacy-policy/")}#cookies" data-cookie-settings>${esc(copy.cookieSettings)}</a>
 <a href="${pathFor(lang, "/affiliate-disclosure/")}">${esc(copy.disclosure)}</a>
 <a href="${pathFor(lang, "/blog/")}">${esc(copy.guides)}</a>
 </nav>
@@ -270,6 +350,7 @@ ${main}</main>
 <p>${esc(copy.rights)}</p>
 </div></footer>
 ${scripts.map((src) => `<script defer src="${scriptSrc(src)}"></script>`).join("\n")}
+${cookieBanner(lang)}
 </body>
 </html>
 `;

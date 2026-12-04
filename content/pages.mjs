@@ -286,7 +286,9 @@ export const pageCopy = {
       h1: "Privacy policy",
       body: `<p>This policy describes the site Free Online Calculators, published at ${"https://anlap26.github.io/Free-online-calculators/"} by Anna. It is a description of how the site is built. It is not a template for your own business. If you need a policy for a different site, use the <a href="{{href:privacy-policy-generator}}">policy draft generator</a> and then have it read by someone who knows your facts.</p>
 <h2>What the site stores</h2>
-<p>The site is a set of files. There is no account, no newsletter form, and no database of visitors. Numbers, passwords, notes, and photos you use in a calculator stay in the page. The password strength check, the password generator, AES encryption, EXIF removal, and image compression do not send those inputs to us. We do not set an analytics cookie and we do not run an advertising network on these pages.</p>
+<p>The site is a set of files. There is no account, no newsletter form, and no database of visitors. Numbers, passwords, notes, and photos you use in a calculator stay in the page. The password strength check, the password generator, AES encryption, EXIF removal, and image compression do not send those inputs to us. We do not run an advertising network on these pages.</p>
+<h2 id="cookies">Analytics and cookies</h2>
+<p>The site uses Google Analytics 4 (measurement ID G-NSV5B3EWSS) to count visits. Google Consent Mode starts with analytics storage denied, before the Analytics tag. Analytics cookies are stored only if you accept in the cookie banner. If you reject, analytics storage stays denied and those cookies are not set. The accept or reject choice is stored in this browser's local storage under the name foc-consent, which is not a cookie. Cookie settings in the footer opens the choice again.</p>
 <h2>The IP test</h2>
 <p>The page <a href="{{href:ip-leak-test}}">My IP and WebRTC test</a> is different. When you press the button, your browser asks api.ipify.org for an IP address, asks ipwho.is for a coarse place and network name, and opens a WebRTC connection that uses Google's public STUN server to gather candidate addresses. Those organisations see the request a browser normally sends, including the IP. We do not receive a copy. If you do not press the button, those calls are not made.</p>
 <h2>Affiliate links</h2>
@@ -294,7 +296,7 @@ export const pageCopy = {
 <h2>GitHub Pages and the repository</h2>
 <p>The files are hosted on GitHub Pages. GitHub processes the request that delivers the file, under GitHub's own terms. The source is in a public repository. Do not send secrets in an issue.</p>
 <h2>Contact</h2>
-<p>There is no contact form. A correction can be filed as a GitHub issue on anlap26/free-online-calculators. This policy was written on 19 November 2026.</p>`
+<p>There is no contact form. A correction can be filed as a GitHub issue on anlap26/free-online-calculators. This policy was written on 19 November 2026 and updated on 4 December 2026.</p>`
     },
     ru: {
       title: "Политика конфиденциальности",
@@ -302,7 +304,9 @@ export const pageCopy = {
       h1: "Политика конфиденциальности",
       body: `<p>Эта политика описывает сайт «Бесплатные онлайн-калькуляторы» по адресу https://anlap26.github.io/Free-online-calculators/, издатель — Анна. Это описание того, как устроен этот сайт. Это не шаблон для вашего бизнеса. Если политика нужна другому сайту, соберите черновик в <a href="{{href:privacy-policy-generator}}">генераторе</a> и дайте его прочитать тому, кто знает ваши факты.</p>
 <h2>Что сайт хранит</h2>
-<p>Сайт — набор файлов. Аккаунта, формы рассылки и базы посетителей нет. Числа, пароли, заметки и фото в калькуляторе остаются на странице. Проверка стойкости, генератор паролей, шифрование AES, снятие EXIF и сжатие картинок не отправляют эти данные нам. Аналитическую cookie мы не ставим и рекламную сеть на этих страницах не запускаем.</p>
+<p>Сайт — набор файлов. Аккаунта, формы рассылки и базы посетителей нет. Числа, пароли, заметки и фото в калькуляторе остаются на странице. Проверка стойкости, генератор паролей, шифрование AES, снятие EXIF и сжатие картинок не отправляют эти данные нам. Рекламную сеть на этих страницах мы не запускаем.</p>
+<h2 id="cookies">Аналитика и cookie</h2>
+<p>Сайт использует Google Analytics 4 (идентификатор G-NSV5B3EWSS), чтобы считать визиты. Google Consent Mode с самого начала запрещает хранение для аналитики, ещё до тега Analytics. Аналитические cookie сохраняются только если вы согласились в баннере. Если вы отклоняете, хранение для аналитики остаётся запрещённым и такие cookie не ставятся. Выбор «принять» или «отклонить» хранится в local storage этого браузера под именем foc-consent — это не cookie. «Настройки cookie» в подвале снова открывают выбор.</p>
 <h2>Проверка IP</h2>
 <p>Страница <a href="{{href:ip-leak-test}}">проверки IP и WebRTC</a> устроена иначе. Когда вы нажимаете кнопку, браузер спрашивает у api.ipify.org адрес, у ipwho.is — грубое место и название сети, и открывает WebRTC-соединение с публичным STUN-сервером Google, чтобы собрать адреса кандидатов. Эти организации видят обычный запрос браузера, включая IP. Копию нам не присылают. Если кнопку не нажимать, этих вызовов нет.</p>
 <h2>Партнёрские ссылки</h2>
@@ -310,7 +314,7 @@ export const pageCopy = {
 <h2>GitHub Pages и репозиторий</h2>
 <p>Файлы отдаёт GitHub Pages. GitHub обрабатывает запрос, которым приходит файл, по своим правилам. Исходный код лежит в публичном репозитории. Не присылайте секреты в issue.</p>
 <h2>Контакт</h2>
-<p>Формы обратной связи нет. Поправку можно оформить issue в GitHub, репозиторий anlap26/free-online-calculators. Текст написан 19 ноября 2026 года.</p>`
+<p>Формы обратной связи нет. Поправку можно оформить issue в GitHub, репозиторий anlap26/free-online-calculators. Текст написан 19 ноября 2026 года и обновлён 4 декабря 2026 года.</p>`
     }
   },
   disclosure: {
@@ -338,7 +342,7 @@ export const pageCopy = {
 <h2>Чего сайт не утверждает</h2>
 <p>Статьи описывают, для чего продукт и что покупателю проверить. Они не выдумывают цену, рейтинг скорости, число клиентов или медицинский исход. Тарифы меняются. Продукт может быть недоступен там, где вы живёте. VPN не делает человека анонимным во всех смыслах. Аппаратный кошелёк не поможет, если фразу восстановления положили в скриншот. Страницы про страховку — не полис и не обещание, что выплату одобрят.</p>
 <h2>Если вы партнёр или читатель</h2>
-<p>Партнёрство не покупает другую формулу. Если фраза в статье неверна, путь исправления — issue в GitHub, репозиторий anlap26/free-online-calculators. Текст написан 19 ноября 2026 года.</p>`
+<p>Партнёрство не покупает другую формулу. Если фраза в статье неверна, путь исправления — issue в GitHub, репозиторий anlap26/free-online-calculators. Текст написан 19 ноября 2026 года и обновлён 4 декабря 2026 года.</p>`
     }
   }
 };
