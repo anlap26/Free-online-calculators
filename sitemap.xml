@@ -897,6 +897,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://anlap26.github.io/Free-online-calculators/pomodoro-timer/"/>
   </url>
   <url>
+    <loc>https://anlap26.github.io/Free-online-calculators/embed/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anlap26.github.io/Free-online-calculators/embed/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://anlap26.github.io/Free-online-calculators/ru/embed/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anlap26.github.io/Free-online-calculators/embed/"/>
+  </url>
+  <url>
+    <loc>https://anlap26.github.io/Free-online-calculators/ru/embed/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anlap26.github.io/Free-online-calculators/embed/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://anlap26.github.io/Free-online-calculators/ru/embed/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anlap26.github.io/Free-online-calculators/embed/"/>
+  </url>
+  <url>
     <loc>https://anlap26.github.io/Free-online-calculators/blog/nordvpn-vs-surfshark-vs-proton-vpn/</loc>
     <lastmod>2026-11-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://anlap26.github.io/Free-online-calculators/blog/nordvpn-vs-surfshark-vs-proton-vpn/"/>

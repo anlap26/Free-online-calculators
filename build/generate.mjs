@@ -54,6 +54,7 @@ function emphasizeSemrush(tool) {
 const tools = sourceTools.map(emphasizeSemrush);
 const articles = [...coreArticles, ...semrushArticles, ...moreSemrushArticles];
 import { renderForm } from "./forms.mjs";
+import { embedBox, embedHeadLinks, isEmbeddable, renderEmbedPage, renderEmbedLanding } from "./embed.mjs";
 import { BASE, SITE, clusters, t, pathFor, abs, page, crumb, breadcrumbLd, faqLd, esc, words, beginPage } from "./layout.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -174,6 +175,13 @@ function toolScripts() {
   ];
 }
 
+function embedKeywords(tool, lang) {
+  const h = tool[lang].h1.toLowerCase();
+  return lang === "ru"
+    ? `${h}, ${h} онлайн, бесплатный ${h}, ${h} на русском, расчёт онлайн`
+    : `${h}, free ${h}, ${h} online, online ${h} no sign-up, ${h} for website`;
+}
+
 function renderTool(tool, lang) {
   beginPage(lang, `/${tool.slug}/`);
   const copy = tool[lang];
@@ -201,6 +209,7 @@ function renderTool(tool, lang) {
 <p class="lede">${esc(copy.lede)}</p>
 ${copy.banner ? `<p class="banner">${esc(copy.banner)}</p>` : ""}
 ${renderForm(tool.calc, lang)}
+${embedBox(tool, lang)}
 ${linked ? disclosureHtml(lang) : ""}
 ${aside}
 ${amazon}
@@ -245,7 +254,8 @@ ${amazon}
     crumbs,
     main,
     jsonld,
-    extraScripts: scripts
+    extraScripts: scripts,
+    extraHead: `<meta name="keywords" content="${esc(embedKeywords(tool, lang))}">` + (isEmbeddable(tool.slug) ? embedHeadLinks(lang) : "")
   });
 }
 
@@ -506,6 +516,15 @@ for (const tool of tools) {
     writeFile(rel, renderTool(tool, lang));
     add(lang, `/${tool.slug}/`);
   }
+}
+for (const tool of tools.filter((item) => isEmbeddable(item.slug))) {
+  for (const lang of ["en", "ru"]) {
+    writeFile((lang === "en" ? "" : "ru/") + "embed/" + tool.slug + "/index.html", renderEmbedPage(tool, lang));
+  }
+}
+for (const lang of ["en", "ru"]) {
+  writeFile((lang === "en" ? "" : "ru/") + "embed/index.html", renderEmbedLanding(tools, lang));
+  add(lang, "/embed/");
 }
 for (const article of articles) {
   for (const lang of ["en", "ru"]) {
