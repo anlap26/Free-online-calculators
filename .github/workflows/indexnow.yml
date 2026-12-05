@@ -1,0 +1,58 @@
+# Tells IndexNow (Bing, Microsoft Start, Yandex and others) about the URLs in sitemap.xml
+# after a push to main. The key file at the site root must answer first, so the job waits
+# for GitHub Pages to publish the pushed commit.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sitemap.xml"
+      - "**/index.html"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Submit sitemap URLs
+        run: |
+          python3 - << 'PY'
+          import json, re, sys, time, urllib.request
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          keys = [p for p in Path(".").glob("*.txt")
+                  if re.fullmatch(r"[0-9a-f]{32}", p.stem) and p.read_text().strip() == p.stem]
+          if len(keys) != 1:
+              print("IndexNow key file not found; skipping"); sys.exit(0)
+          key = keys[0].stem
+          ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          urls = [e.text.strip() for e in ET.parse("sitemap.xml").getroot().findall("s:url/s:loc", ns)]
+          host = re.match(r"https://([^/]+)", urls[0]).group(1)
+          base = re.match(r"(https://[^/]+/[^/]+)/", urls[0]).group(1)
+          key_url = f"{base}/{key}.txt"
+          for _ in range(30):
+              try:
+                  if urllib.request.urlopen(key_url, timeout=15).read().decode().strip() == key:
+                      break
+              except Exception:
+                  pass
+              time.sleep(20)
+          body = json.dumps({"host": host, "key": key, "keyLocation": key_url, "urlList": urls[:9000]}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              print("IndexNow", urllib.request.urlopen(req, timeout=30).status, len(urls), "URLs")
+          except urllib.error.HTTPError as e:
+              print("IndexNow", e.code, e.read().decode()[:200]); sys.exit(1)
+          PY
