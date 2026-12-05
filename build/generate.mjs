@@ -182,6 +182,94 @@ function embedKeywords(tool, lang) {
     : `${h}, free ${h}, ${h} online, online ${h} no sign-up, ${h} for website`;
 }
 
+
+function relatedTokens(text) {
+  const stop = new Set(["the","a","an","and","or","of","to","in","on","for","with","from","by","at","is","are","calculator","калькулятор","online","онлайн","free","бесплатный"]);
+  return new Set(String(text || "").toLowerCase().split(/[^a-zа-яё0-9]+/).filter((w) => w.length >= 3 && !stop.has(w)));
+}
+
+function scoreTool(a, b, lang) {
+  let score = 0;
+  if (a.cluster && a.cluster === b.cluster) score += 80;
+  const ta = relatedTokens([a.slug, a[lang]?.h1, a[lang]?.lede].join(" "));
+  const tb = relatedTokens([b.slug, b[lang]?.h1, b[lang]?.lede].join(" "));
+  for (const w of ta) if (tb.has(w)) score += 8;
+  return score;
+}
+
+function pickRelatedTools(tool, lang, n = 6) {
+  const preferred = (tool.related || []).map((slug) => tools.find((item) => item.slug === slug)).filter(Boolean);
+  const rest = tools
+    .filter((item) => item.slug !== tool.slug && !preferred.includes(item))
+    .map((item) => ({ item, score: scoreTool(tool, item, lang) }))
+    .sort((a, b) => b.score - a.score);
+  const out = [...preferred];
+  for (const { item } of rest) {
+    if (out.length >= n) break;
+    out.push(item);
+  }
+  return out.slice(0, n);
+}
+
+function pickRelatedArticles(article, lang, n = 6) {
+  const linked = (article.tools || []).map((slug) => tools.find((item) => item.slug === slug)).filter(Boolean);
+  const others = articles
+    .filter((item) => item.slug !== article.slug)
+    .map((item) => {
+      let score = 0;
+      const shared = (item.tools || []).filter((slug) => (article.tools || []).includes(slug)).length;
+      score += shared * 40;
+      const ta = relatedTokens([article.slug, article[lang]?.h1, article[lang]?.lede].join(" "));
+      const tb = relatedTokens([item.slug, item[lang]?.h1, item[lang]?.lede].join(" "));
+      for (const w of ta) if (tb.has(w)) score += 8;
+      return { item, score };
+    })
+    .sort((a, b) => b.score - a.score);
+  const out = [];
+  // Prefer 2–4 sibling articles, fill with tools
+  for (const { item } of others) {
+    if (out.length >= 4) break;
+    out.push({ kind: "article", item });
+  }
+  for (const item of linked) {
+    if (out.length >= n) break;
+    out.push({ kind: "tool", item });
+  }
+  if (out.length < 4) {
+    for (const tool of tools) {
+      if (out.length >= 4) break;
+      if (!out.some((x) => x.kind === "tool" && x.item.slug === tool.slug)) {
+        out.push({ kind: "tool", item: tool });
+      }
+    }
+  }
+  return out.slice(0, n);
+}
+
+function relatedCards(items, lang, ui) {
+  return items.map((item) => {
+    const href = pathFor(lang, "/" + item.slug + "/");
+    return `<article class="card"><h3>${esc(item[lang].h1)}</h3><p>${esc(item[lang].lede)}</p><a class="more" href="${href}">${esc(ui.read)}</a></article>`;
+  }).join("");
+}
+
+function relatedSection(heading, cards) {
+  return `<!-- related:start --><section class="related-pages" aria-labelledby="related-h"><h2 id="related-h" class="sec">${esc(heading)}</h2><div class="grid">${cards}</div></section><!-- related:end -->`;
+}
+
+function relatedItemList(name, entries) {
+  return {
+    "@type": "ItemList",
+    name,
+    itemListElement: entries.map((entry, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: entry.name,
+      url: entry.url
+    }))
+  };
+}
+
 function renderTool(tool, lang) {
   beginPage(lang, `/${tool.slug}/`);
   const copy = tool[lang];
@@ -193,7 +281,7 @@ function renderTool(tool, lang) {
     { name: cluster[lang].name, path: `/${cluster.slug}/` },
     { name: copy.h1, path: pathname }
   ]);
-  const related = tool.related.map((slug) => tools.find((item) => item.slug === slug)).filter(Boolean);
+  const related = pickRelatedTools(tool, lang);
   const guide = articles.find((item) => item.slug === tool.guide);
   const body = linkify(copy.body, lang);
   const count = words(body);
@@ -215,7 +303,7 @@ ${aside}
 ${amazon}
 <div class="prose">${body}</div>
 <section class="faq"><h2>${esc(ui.faq)}</h2>${copy.faq.map((item) => `<details><summary>${esc(item.q)}</summary><p>${linkify(esc(item.a), lang)}</p></details>`).join("")}</section>
-<section><h2 class="sec">${esc(ui.related)}</h2><div class="grid">${related.map((item) => `<article class="card"><h3>${esc(item[lang].h1)}</h3><p>${esc(item[lang].lede)}</p><a class="more" href="${pathFor(lang, "/" + item.slug + "/")}">${esc(ui.read)}</a></article>`).join("")}${guide ? `<article class="card"><h3>${esc(guide[lang].h1)}</h3><p>${esc(guide[lang].lede)}</p><a class="more" href="${pathFor(lang, "/blog/" + guide.slug + "/")}">${esc(ui.guide)}</a></article>` : ""}</div></section>
+${relatedSection(ui.related, relatedCards(related, lang, ui) + (guide ? `<article class="card"><h3>${esc(guide[lang].h1)}</h3><p>${esc(guide[lang].lede)}</p><a class="more" href="${pathFor(lang, "/blog/" + guide.slug + "/")}">${esc(ui.guide)}</a></article>` : ""))}
 </div></article>`;
   const pageUrl = abs(lang, pathname);
   const graph = [
@@ -240,6 +328,7 @@ ${amazon}
   ];
   const howTo = howToLd(copy.h1, copy.description, body, pageUrl);
   if (howTo) graph.push(howTo);
+  graph.push(relatedItemList(ui.related, related.map((item) => ({ name: item[lang].h1, url: abs(lang, "/" + item.slug + "/") })).concat(guide ? [{ name: guide[lang].h1, url: abs(lang, "/blog/" + guide.slug + "/") }] : [])));
   const jsonld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
   const scripts = toolScripts().map((src) => src.replace("LANG", lang));
   if (tool.calc !== "utm") {
@@ -267,7 +356,7 @@ function renderArticle(article, lang) {
   const body = linkify(copy.body, lang);
   const count = words(body);
   if (count < 1200 || count > 2100) problems.push(`article ${lang} ${article.slug}: ${count} words`);
-  const linkedTools = article.tools.map((slug) => tools.find((item) => item.slug === slug)).filter(Boolean);
+  const relatedEntries = pickRelatedArticles(article, lang);
   const buttons = partnerButtons(keysFor(article), lang);
   const amazon = amazonAside(article.slug, lang);
   const aside = buttons
@@ -283,7 +372,11 @@ ${linked ? disclosureHtml(lang) : ""}
 ${aside}
 ${amazon}
 <section class="faq"><h2>${esc(ui.faq)}</h2>${copy.faq.map((item) => `<details><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`).join("")}</section>
-<section><h2 class="sec">${esc(ui.related)}</h2><div class="grid">${linkedTools.map((item) => `<article class="card"><h3>${esc(item[lang].h1)}</h3><p>${esc(item[lang].lede)}</p><a class="more" href="${pathFor(lang, "/" + item.slug + "/")}">${esc(ui.read)}</a></article>`).join("")}</div></section>
+${relatedSection(ui.related, relatedEntries.map((entry) => {
+      const item = entry.item;
+      const href = pathFor(lang, entry.kind === "article" ? "/blog/" + item.slug + "/" : "/" + item.slug + "/");
+      return `<article class="card"><h3>${esc(item[lang].h1)}</h3><p>${esc(item[lang].lede)}</p><a class="more" href="${href}">${esc(ui.read)}</a></article>`;
+    }).join(""))}
 </div></article>`;
   const pageUrl = abs(lang, pathname);
   const graph = [
